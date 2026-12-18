@@ -48,6 +48,10 @@ endif()
 list(APPEND sources ${platform_headers})
 list(APPEND headers ${platform_sources})
 
+if (UNIX AND NOT APPLE)
+    list(APPEND sources "${CMAKE_CURRENT_SOURCE_DIR}/platform/WaylandTests.cpp")
+endif()
+
 include_directories(
     ../../
     ../../../ext
@@ -59,6 +63,10 @@ if (UNIX)
     )
 endif()
 
+if (BARRIER_WAYLAND_PROTOCOL_DIR)
+    include_directories(${BARRIER_WAYLAND_PROTOCOL_DIR})
+endif()
+
 if (BARRIER_ADD_HEADERS)
     list(APPEND sources ${headers})
 endif()
@@ -66,3 +74,7 @@ endif()
 add_executable(unittests ${sources})
 target_link_libraries(unittests
     arch base client server common io net platform server synlib mt ipc ${GTEST_LIBRARIES} ${GMOCK_LIBRARIES} ${libs} ${OPENSSL_LIBS})
+
+if (WAYLAND_CLIENT_FOUND)
+    target_link_libraries(unittests wayland-server)
+endif()

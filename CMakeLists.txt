@@ -256,6 +256,17 @@ if (UNIX)
             list (APPEND libs Xi)
         endif()
 
+        pkg_check_modules (WAYLAND_CLIENT wayland-client)
+        if (WAYLAND_CLIENT_FOUND)
+            set (HAVE_WAYLAND 1)
+            find_program (WAYLAND_SCANNER wayland-scanner)
+            if (NOT WAYLAND_SCANNER)
+                message (WARNING "wayland-scanner not found; Wayland support disabled")
+                set (HAVE_WAYLAND 0)
+                set (WAYLAND_CLIENT_FOUND 0)
+            endif()
+        endif()
+
     endif()
 
     # For config.h, set some static values; it may be a good idea to make

@@ -43,7 +43,7 @@
 #if WINAPI_MSWINDOWS
 #include "platform/MSWindowsScreen.h"
 #elif WINAPI_XWINDOWS
-#include "platform/XWindowsScreen.h"
+#include "platform/UnixScreen.h"
 #elif WINAPI_CARBON
 #include "platform/OSXScreen.h"
 #endif
@@ -164,8 +164,7 @@ ClientApp::createScreen()
     return new barrier::Screen(new MSWindowsScreen(
         false, args().m_noHooks, args().m_stopOnDeskSwitch, m_events), m_events);
 #elif WINAPI_XWINDOWS
-    return new barrier::Screen(new XWindowsScreen(
-        new XWindowsImpl(),
+    return new barrier::Screen(createUnixPlatformScreen(
         args().m_display, false, args().m_disableXInitThreads,
         args().m_yscroll, m_events), m_events);
 #elif WINAPI_CARBON
