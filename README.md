@@ -43,7 +43,7 @@ That's it.
 
 Hassle-free reliability. We are users, too. Barrier was created so that we could solve the issues we had with synergy and then share these fixes with other users.
 
-Compatibility. We use more than one operating system and you probably do, too. Windows, OSX, Linux, FreeBSD... Barrier should "just work". We will also have our eye on Wayland when the time comes.
+Compatibility. We use more than one operating system and you probably do, too. Windows, OSX, Linux, FreeBSD... Barrier should "just work". Wayland clients can inject input where the compositor allows it; see doc/wayland.md.
 
 Communication. Everything we do is in the open. Our issue tracker will let you see if others are having the same problem you're having and will allow you to add additional information. You will also be able to see when progress is made and how the issue gets resolved.
 
@@ -141,8 +141,9 @@ __Q: Is it possible to use Barrier on Mac OS X / OS X versions prior to 10.12?__
 > A: Currently:
 >    - Barrier currently has limited UTF-8 support; issues have been reported with processing various languages.
 >      - *(see [#860](https://github.com/debauchee/barrier/issues/860))*
->    - There is interest in future support for the Wayland compositor/display server protocol *([official site](https://wayland.freedesktop.org/) | [Wikipedia article](https://en.wikipedia.org/wiki/Wayland_(display_server_protocol)))* on Linux.
->      - As of late 2021, there is no expected completion date for *Wayland* support.
->      - *(see [#109](https://github.com/debauchee/barrier/issues/109) and [#1251](https://github.com/debauchee/barrier/issues/1251) for status or to volunteer your talents)*
+>    - Wayland clients can inject keyboard and pointer events on compositors that offer `zwlr_virtual_pointer_v1`, `zwp_virtual_keyboard_v1`, or KWin's fake-input protocol (Sway, Hyprland, other wlroots compositors, and KDE Plasma).
+>      - Server mode (capturing the physical keyboard and pointer) is not implemented. Wayland does not allow a normal client to grab the seat. That needs the InputCapture portal and libei. GNOME injection needs the RemoteDesktop portal for the same reason.
+>      - Set `BARRIER_BACKEND=x11` or `BARRIER_BACKEND=wayland` to override detection. Details are in [doc/wayland.md](doc/wayland.md).
+>      - *(see [#109](https://github.com/debauchee/barrier/issues/109))*
 >
 > The complete list of open issues can be found in the ['Issues' tab on GitHub](https://github.com/debauchee/barrier/issues?q=is%3Aissue+is%3Aopen). Help is always appreciated.

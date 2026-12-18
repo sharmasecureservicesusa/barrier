@@ -49,7 +49,7 @@
 #elif WINAPI_XWINDOWS
 #include <unistd.h>
 #include <signal.h>
-#include "platform/XWindowsScreen.h"
+#include "platform/UnixScreen.h"
 #elif WINAPI_CARBON
 #include "platform/OSXScreen.h"
 #endif
@@ -613,8 +613,7 @@ ServerApp::createScreen()
     return new barrier::Screen(new MSWindowsScreen(
         true, args().m_noHooks, args().m_stopOnDeskSwitch, m_events), m_events);
 #elif WINAPI_XWINDOWS
-    return new barrier::Screen(new XWindowsScreen(
-        new XWindowsImpl(),
+    return new barrier::Screen(createUnixPlatformScreen(
         args().m_display, true, args().m_disableXInitThreads, 0, m_events), m_events);
 #elif WINAPI_CARBON
     return new barrier::Screen(new OSXScreen(m_events, true), m_events);

@@ -1,0 +1,1 @@
+Wayland clients can inject the pointer and keyboard on compositors that offer zwlr_virtual_pointer_v1, zwp_virtual_keyboard_v1, or KWin fake input. Server-side capture still needs the InputCapture portal and is unchanged. See doc/wayland.md.
